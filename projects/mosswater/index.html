@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mosswater Lures | Built for the bite under the wood</title>
+  <meta name="description" content="Mosswater Glide Worm: a 5.5 inch salt-infused soft plastic for fishing heavy wood. Concept demo by Axelink Systems." />
+  <meta name="theme-color" content="#07110d" />
+  <meta property="og:title" content="Mosswater Lures | Built for the bite under the wood" />
+  <meta property="og:description" content="A scroll-driven film and a real-time 3D lure. Concept demo by Axelink Systems." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c6ff2e'/%3E%3Cpath d='M8 19c5-7 11-7 16-3' stroke='%2307110d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/seq-lake/f001.webp" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+</head>
+<body>
+  <a class="skip" href="#studio">Skip the film</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-in"><span class="mark"></span><p>MOSSWATER<b>LURES</b></p><i><em></em></i><b>0%</b></div>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>MOSSWATER<b>LURES</b></a>
+    <nav>
+      <a href="#studio">The worm</a><a href="#water">On the water</a><a href="#shop">Shop</a>
+      <button class="cart-btn" type="button" data-open-cart aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span id="cart-count" hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+  <!-- The film: one sticky canvas; scrolling plays the lake clip, then moves onto the boat and under the water. -->
+  <section class="film" id="film" aria-label="Scroll film">
+    <div class="stage">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="cap" data-in="0" data-out="0.24">
+        <p class="kicker">Florida cypress country · first light</p>
+        <h1>BUILT FOR THE BITE<br/>UNDER THE WOOD.</h1>
+      </div>
+      <div class="cap right" data-in="0.40" data-out="0.60">
+        <p class="kicker">Soft entry · long cast</p>
+        <h2>PITCH IT TO THE WOOD.<br/>IT LANDS QUIET.</h2>
+      </div>
+      <div class="cap low" data-in="0.78" data-out="1.01">
+        <p class="kicker">Mosswater Glide Worm · 5.5"</p>
+        <h2>TEXAS-RIGGED.<br/>WEEDLESS.</h2>
+        <a class="btn" href="#studio">Meet the worm ↓</a>
+      </div>
+
+      <div class="hint" aria-hidden="true"><span></span>Scroll</div>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 3D studio: a real-time Glide Worm. Scrolling turns it and changes colour. -->
+  <section class="studio" id="studio" aria-label="The Glide Worm in 3D">
+    <div class="studio-stage">
+      <canvas id="worm" role="img" aria-label="3D model of the Mosswater Glide Worm, Texas-rigged"></canvas>
+      <ul class="callouts" aria-hidden="true">
+        <li style="--x:80%;--y:33%">Bullet weight<br/><small>slips through wood</small></li>
+        <li style="--x:58%;--y:63%">Ribbed body<br/><small>holds scent &amp; bubbles</small></li>
+        <li style="--x:14%;--y:35%">Paddle tail<br/><small>swims on the fall</small></li>
+      </ul>
+      <div class="studio-copy">
+        <p class="kicker dark">The Glide Worm · 5.5" · in 3D</p>
+        <div class="steps">
+          <article class="step on"><h2>WATERMELON<br/>RED</h2><p>Stained water and low light. Red flake catches what little sun gets through the moss.</p></article>
+          <article class="step"><h2>ELECTRIC<br/>LIME</h2><p>Clear water under the pads. Bass see it from across the flat, even at dawn.</p></article>
+          <article class="step"><h2>GREEN<br/>PUMPKIN</h2><p>The everyday natural. Copper flake, quiet colour. When in doubt, tie this one on.</p></article>
+        </div>
+        <div class="swatches" role="group" aria-label="Colour">
+          <button class="swatch" style="--c:#3f6b2a;--f:#ff2a3c" aria-pressed="true" aria-label="Watermelon Red"></button>
+          <button class="swatch" style="--c:#a8f01a;--f:#f6ffd0" aria-pressed="false" aria-label="Electric Lime"></button>
+          <button class="swatch" style="--c:#4d5426;--f:#e07a22" aria-pressed="false" aria-label="Green Pumpkin"></button>
+        </div>
+        <div class="buy"><span><b>$5.49</b> bag of 8</span><button class="btn solid" type="button" data-add-color="0">Add to cart</button></div>
+      </div>
+      <p class="drag-hint" aria-hidden="true">Scroll to turn it</p>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap grid">
+      <div><b data-count="5.5" data-suffix='"'>5.5"</b><span>Glide length</span></div>
+      <div><b>Salt</b><span>Infused so they hold on longer</span></div>
+      <div><b>Weedless</b><span>Texas-rig ready, slips through wood</span></div>
+      <div><b data-count="8">8</b><span>Worms in every bag</span></div>
+    </div>
+  </section>
+
+  <section class="water" id="water">
+    <div class="wrap water-grid">
+      <figure class="clip reveal">
+        <video src="assets/lake-loop.mp4" poster="assets/lake-pushin-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Slow camera push toward a fishing boat on a misty lake"></video>
+        <figcaption>First light on the flats</figcaption>
+      </figure>
+      <div class="water-text reveal">
+        <p class="kicker">On the water</p>
+        <h2 class="big">QUIET WATER.<br/>LOUD BITES.</h2>
+        <p>The first hour after sunrise is when the big ones move shallow. The Glide Worm falls slow and level, so it hangs in the strike zone right where they are looking.</p>
+        <figure class="still">
+          <img src="assets/lake-flux.webp" alt="Misty cypress lake at sunrise with a small boat" loading="lazy" width="960" height="960" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" aria-label="What anglers say">
+    <div class="wrap">
+      <p class="kicker dark">From the dock</p>
+      <div class="quotes">
+        <blockquote class="reveal"><p>"Pitched it under a laydown on the first cast and it never came back empty."</p><cite>Sample review · placeholder</cite></blockquote>
+        <blockquote class="reveal"><p>"The paddle tail keeps kicking on a slow fall. That is the whole game in the wood."</p><cite>Sample review · placeholder</cite></blockquote>
+        <blockquote class="reveal"><p>"Salt you can feel. Fish hang on long enough to get a real hookset."</p><cite>Sample review · placeholder</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="wrap">
+      <p class="kicker">Shop</p>
+      <h2 class="big">PICK YOUR <span>WATER.</span></h2>
+      <div class="products">
+        <article class="product featured reveal">
+          <div class="shot"><img src="assets/shot-pack.webp" alt="All three Glide Worm colours" loading="lazy" width="900" height="560" /><span class="tag">Best value</span></div>
+          <div class="pinfo"><h3>The 3-Pack</h3><p>One bag of each colour, 24 worms.</p><div class="prow"><b>$12.99</b><button class="btn solid" type="button" data-add="pack3">Add to cart</button></div></div>
+        </article>
+        <article class="product reveal">
+          <div class="shot"><img src="assets/shot-red.webp" alt="Watermelon Red Glide Worm" loading="lazy" width="900" height="560" /></div>
+          <div class="pinfo"><h3>Watermelon Red</h3><p>Bag of 8 · 5.5"</p><div class="prow"><b>$5.49</b><button class="btn ghost" type="button" data-add="red">Add</button></div></div>
+        </article>
+        <article class="product reveal">
+          <div class="shot"><img src="assets/shot-lime.webp" alt="Electric Lime Glide Worm" loading="lazy" width="900" height="560" /></div>
+          <div class="pinfo"><h3>Electric Lime</h3><p>Bag of 8 · 5.5"</p><div class="prow"><b>$5.49</b><button class="btn ghost" type="button" data-add="lime">Add</button></div></div>
+        </article>
+        <article class="product reveal">
+          <div class="shot"><img src="assets/shot-pumpkin.webp" alt="Green Pumpkin Glide Worm" loading="lazy" width="900" height="560" /></div>
+          <div class="pinfo"><h3>Green Pumpkin</h3><p>Bag of 8 · 5.5"</p><div class="prow"><b>$5.49</b><button class="btn ghost" type="button" data-add="pumpkin">Add</button></div></div>
+        </article>
+      </div>
+      <p class="ship-note">Free shipping over $35 · Poured in small batches</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <p>Concept demo built by <a href="https://axelink-systems.axelinksystems.workers.dev" target="_blank" rel="noopener">Axelink Systems</a>. Mosswater Lures is a fictional brand; imagery is AI-generated, the 3D worm is real-time WebGL, and the store takes no payments.</p>
+  </footer>
+
+  <!-- cart drawer -->
+  <div class="drawer" id="cart" aria-hidden="true">
+    <div class="scrim" data-close></div>
+    <aside class="panel" role="dialog" aria-modal="true" aria-label="Your cart">
+      <div class="phead"><h2>Your tackle box</h2><button class="x" type="button" data-close aria-label="Close cart">✕</button></div>
+      <div class="ship"><p id="ship-text">Free shipping over $35</p><i><em id="ship-bar"></em></i></div>
+      <ul class="items" id="cart-items"></ul>
+      <div class="pfoot"><p><span>Subtotal</span><b id="cart-sub">$0.00</b></p><button class="btn solid wide" type="button" id="cart-checkout">Checkout</button><small>Demo store: no payment is taken.</small></div>
+    </aside>
+  </div>
+
+  <!-- demo checkout -->
+  <div class="modal" id="checkout" aria-hidden="true">
+    <div class="scrim" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Checkout">
+      <button class="x" type="button" data-close aria-label="Close checkout">✕</button>
+      <form id="checkout-form">
+        <h2>Checkout</h2>
+        <p class="demo-note">This is a demo store. No card details are asked for and nothing is charged. A live store would continue to Stripe or Shopify here.</p>
+        <div class="cols">
+          <div>
+            <label>Name<input name="name" autocomplete="off" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="off" required /></label>
+            <label>Shipping state<select name="state"><option>Florida</option><option>Texas</option><option>Louisiana</option><option>Georgia</option><option>Alabama</option><option>Other</option></select></label>
+          </div>
+          <ul class="summary" id="co-summary"></ul>
+        </div>
+        <button class="btn solid wide" type="submit">Place demo order</button>
+      </form>
+      <div class="done" id="co-done" hidden>
+        <span class="mark big-mark" aria-hidden="true"></span>
+        <h2>Tight lines, <span data-name>angler</span>.</h2>
+        <p>Demo order <b data-order>MW-00000</b> is in. Nothing was charged, nothing will ship.</p>
+        <button class="btn solid" type="button" data-close>Back to the water</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/film.js"></script>
+  <script src="js/worm.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

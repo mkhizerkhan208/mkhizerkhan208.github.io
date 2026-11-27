@@ -5,7 +5,7 @@
 window.PROFILE = {
   name: 'Muhammad Khizr Khan',
   email: 'mkhizerkhan997@gmail.com',
-  linkedin: '',            // e.g. 'https://www.linkedin.com/in/your-name'
+  linkedin: 'https://www.linkedin.com/in/muhammadkhizrkhan/',            // e.g. 'https://www.linkedin.com/in/your-name'
   github: 'https://github.com/mkhizerkhan208', // e.g. 'https://github.com/your-name'
   whatsapp: '',            // e.g. '+923001234567'
   calendly: '',            // e.g. 'https://calendly.com/your-name/intro'

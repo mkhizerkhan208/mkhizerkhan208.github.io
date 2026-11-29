@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurea Dermatology | Skin, understood.</title>
+  <meta name="description" content="Medical and aesthetic dermatology with a plan built around your skin. Concept demo by Axelink Systems." />
+  <meta name="theme-color" content="#f6f2ec" />
+  <meta property="og:title" content="Aurea Dermatology | Skin, understood." />
+  <meta property="og:description" content="A cinematic, scroll-driven clinic website. Concept demo by Axelink Systems." />
+  <meta property="og:image" content="assets/portrait.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c9a26b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f6f2ec'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/portrait-4k.webp" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+</head>
+<body>
+  <a class="skip" href="#layers">Skip the film</a>
+
+  <div class="loader" id="loader" aria-hidden="true"><div><span class="orb"></span><p>Aurea</p><i><em></em></i></div></div>
+
+  <header class="nav">
+    <a class="logo" href="#"><span class="orb" aria-hidden="true"></span>Aurea <small>Dermatology</small></a>
+    <nav>
+      <a href="#layers">Science</a><a href="#treatments">Treatments</a><a href="#serum">Aurea Lab</a><a href="#visit">Your visit</a>
+      <a class="cta" href="#book">Book a consultation</a>
+    </nav>
+  </header>
+
+  <main>
+  <!-- 1. Hero film: the camera moves in from the face, into the skin -->
+  <section class="film" id="film" aria-label="Skin, understood">
+    <div class="stage">
+      <canvas id="film-canvas" aria-hidden="true"></canvas>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="cap c1" data-in="0" data-out="0.22">
+        <p class="eyebrow">Aurea Dermatology</p>
+        <h1>Skin,<br/><em>understood.</em></h1>
+      </div>
+      <div class="cap c2" data-in="0.30" data-out="0.56">
+        <h2>Medical dermatology.<br/>Aesthetic precision.</h2>
+        <p>One team for the skin you live in: from a mole that worries you to the glow you want back.</p>
+      </div>
+      <div class="cap c3" data-in="0.66" data-out="1.01">
+        <h2>Every plan starts<br/><em>beneath the surface.</em></h2>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- 2. Skin layers: three slabs separate as you scroll -->
+  <section class="layers" id="layers" aria-label="The three layers of skin">
+    <div class="layers-stage">
+      <div class="layers-copy">
+        <p class="eyebrow dark">The science</p>
+        <h2 class="headline">Healthy skin is<br/><em>three layers deep.</em></h2>
+        <ol class="layer-notes">
+          <li data-l="0"><b>Epidermis</b><span>The barrier. Acne, pigmentation, eczema and sun damage start here.</span></li>
+          <li data-l="1"><b>Dermis</b><span>Collagen and elastin. Where lines, scars and laser resurfacing work.</span></li>
+          <li data-l="2"><b>Hypodermis</b><span>Fat and support. Volume, contour and how your face ages over time.</span></li>
+        </ol>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="slab s0"><i></i><span>Epidermis · 0.1 mm</span></div>
+        <div class="slab s1"><i></i><span>Dermis · 2 mm</span></div>
+        <div class="slab s2"><i></i><span>Hypodermis</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Numbers -->
+  <section class="numbers" aria-label="At a glance">
+    <div class="wrap grid4">
+      <div class="reveal"><b>3</b><span>board-certified dermatologists</span></div>
+      <div class="reveal"><b>40+</b><span>medical and aesthetic treatments</span></div>
+      <div class="reveal"><b>1</b><span>plan, written for your skin only</span></div>
+      <div class="reveal"><b>48h</b><span>to see a doctor about a new mole</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Treatments: pinned horizontal gallery -->
+  <section class="treat" id="treatments" aria-label="Treatments">
+    <div class="treat-stage">
+      <div class="treat-head wrap">
+        <p class="eyebrow dark">Treatments</p>
+        <h2 class="headline">Whatever your skin<br/><em>is telling you.</em></h2>
+      </div>
+      <div class="rail" id="rail">
+        <article class="tcard" style="--a:#f1d9c6;--b:#e7b99a"><span class="tn">01</span><h3>Acne &amp; scarring</h3><p>Prescription plans, peels and laser to clear breakouts and smooth what they left behind.</p></article>
+        <article class="tcard" style="--a:#e9e2d6;--b:#cdbfa8"><span class="tn">02</span><h3>Skin cancer screening</h3><p>Full-body mole mapping with dermoscopy, and same-week biopsies when something looks wrong.</p></article>
+        <article class="tcard" style="--a:#f3e3cf;--b:#dcb98f"><span class="tn">03</span><h3>Laser resurfacing</h3><p>Fractional laser for texture, fine lines and sun damage, tuned to your skin type.</p></article>
+        <article class="tcard" style="--a:#efd6d0;--b:#d9a79c"><span class="tn">04</span><h3>Injectables</h3><p>Subtle, doctor-led neuromodulators and fillers. You should still look like you.</p></article>
+        <article class="tcard" style="--a:#ece0d3;--b:#c6a47e"><span class="tn">05</span><h3>Pigmentation</h3><p>Melasma, sun spots and uneven tone, treated with a plan that respects deeper skin tones.</p></article>
+        <article class="tcard" style="--a:#e5e7df;--b:#b9c2ae"><span class="tn">06</span><h3>Eczema &amp; psoriasis</h3><p>Calm the flare, then keep it calm: modern medical therapy and a routine that works.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Aurea Lab serum: real-time 3D product reveal -->
+  <section class="serum" id="serum" aria-label="Aurea Lab Serum">
+    <div class="serum-stage">
+      <canvas id="serum-canvas" role="img" aria-label="3D bottle of Aurea Lab Barrier Serum"></canvas>
+      <div class="serum-copy s-a" data-in="0" data-out="0.34"><p class="eyebrow">Aurea Lab</p><h2>Barrier Serum.</h2></div>
+      <div class="serum-copy s-b" data-in="0.36" data-out="0.68"><h2>Ceramides. Niacinamide.<br/><em>Nothing you don't need.</em></h2></div>
+      <div class="serum-copy s-c" data-in="0.70" data-out="1.01"><h2>Made with our doctors.<br/><em>Given to every patient.</em></h2><a class="pill" href="#book">Start with a consultation</a></div>
+    </div>
+  </section>
+
+  <!-- 6. Your visit -->
+  <section class="visit" id="visit" aria-label="Your first visit">
+    <div class="wrap">
+      <p class="eyebrow dark">Your first visit</p>
+      <h2 class="headline">Sixty minutes that<br/><em>change the plan.</em></h2>
+      <ol class="steps">
+        <li class="reveal"><span>01</span><h3>Listen</h3><p>Your history, your routine, and what you actually want from your skin.</p></li>
+        <li class="reveal"><span>02</span><h3>Look closer</h3><p>Dermoscopy and skin imaging show what the mirror can't.</p></li>
+        <li class="reveal"><span>03</span><h3>Your plan</h3><p>Medical first, aesthetic second, written down so you can follow it at home.</p></li>
+        <li class="reveal"><span>04</span><h3>Follow up</h3><p>A check-in at six weeks. Plans change when your skin does.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Book -->
+  <section class="book" id="book" aria-label="Book a consultation">
+    <div class="wrap book-grid">
+      <div>
+        <p class="eyebrow dark">Book</p>
+        <h2 class="headline">Let's look at<br/><em>your skin.</em></h2>
+        <p class="lede">Most new patients are seen within a week. Worried about a mole? Tell us and we'll see you within 48 hours.</p>
+        <ul class="facts"><li><b>Hours</b>Mon–Sat · 8am–6pm</li><li><b>Clinic</b>Placeholder address · Your City</li><li><b>Phone</b>(000) 000-0000</li></ul>
+      </div>
+      <form class="form" id="book-form">
+        <label>Name<input name="name" required autocomplete="off" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="off" /></label>
+        <label>What brings you in?<select name="reason"><option>A mole or spot I'm worried about</option><option>Acne or scarring</option><option>Pigmentation</option><option>Eczema or psoriasis</option><option>Aesthetic treatment</option><option>Something else</option></select></label>
+        <label>Preferred day<select name="day"><option>As soon as possible</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Saturday</option></select></label>
+        <button class="pill wide" type="submit">Request appointment</button>
+        <p class="form-note">Demo site: this form sends nothing.</p>
+        <div class="sent" hidden><span class="orb"></span><h3>Request received.</h3><p>In a real clinic, the front desk would call you within one business day.</p></div>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer class="foot">
+    <p>Concept demo built by <a href="https://axelinksystems.com" target="_blank" rel="noopener">Axelink Systems</a>. Aurea Dermatology is a fictional clinic; imagery is AI-generated, the serum is real-time 3D, and nothing here is medical advice.</p>
+  </footer>
+
+  <script src="js/film.js"></script>
+  <script src="js/layers.js"></script>
+  <script src="js/serum.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

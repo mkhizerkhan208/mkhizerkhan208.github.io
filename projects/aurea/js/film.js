@@ -130,7 +130,8 @@
     const fr = film.getBoundingClientRect();
     const overDark = darkSections.some(s => { const r = s.getBoundingClientRect(); return r.top < 60 && r.bottom > 60; });
     nav.classList.toggle("dark", overDark);
-    nav.classList.toggle("light", !overDark && fr.bottom < innerHeight * 0.35);
+    // phones fade the film to paper early, so switch the nav to dark text as soon as the paper shows
+    nav.classList.toggle("light", !overDark && (fr.bottom < innerHeight * 0.35 || (tall && target > 0.68)));
   }
 
   addEventListener("scroll", () => { readScroll(); navTone(); }, { passive: true });

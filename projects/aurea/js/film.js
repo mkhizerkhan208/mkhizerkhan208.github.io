@@ -39,10 +39,12 @@
     return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), t)), b: lerp(a.b, b.b, t) };
   }
 
-  let W = 0, H = 0, dpr = 1;
+  let W = 0, H = 0, dpr = 1, tall = false;
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w === W && Math.abs(h - H) < 140 && W) return;   // phone address bar: don't reset (and flash) the canvas
+    W = w; H = h; tall = W / H < 1;
+    dpr = Math.min(devicePixelRatio || 1, tall ? 1.5 : 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -86,7 +88,11 @@
     shown = reduced ? target : shown + (target - shown) * (1 - Math.pow(0.0008, dt));
     if (Math.abs(target - shown) < 0.0002) shown = target;
     const p = shown, cam = camAt(p);
-    if (W / H < 1) cam.x -= 0.15 * (1 - clamp(p / 0.62));   // tall screens: keep the face, not the ear, in frame
+    if (tall) {
+      cam.x -= 0.15 * (1 - clamp(p / 0.62));   // tall screens: keep the face, not the ear, in frame
+      cam.z = 1 + (cam.z - 1) * 0.5;           // "cover" on a phone already crops hard: push in about half as far
+      cam.b *= 0.6;
+    }
 
     ctx.fillStyle = "#e9dccb"; ctx.fillRect(0, 0, W, H);
     ctx.filter = cam.b > 0.3 ? `blur(${cam.b.toFixed(1)}px)` : "none";
@@ -109,7 +115,8 @@
       ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
     }
     // into the skin: fade to the paper colour of the next section
-    const fade = clamp((p - 0.74) / 0.22);
+    // phones fade to paper earlier, so "beneath the surface" sits on paper instead of bare skin
+    const fade = tall ? clamp((p - 0.58) / 0.18) : clamp((p - 0.74) / 0.22);
     if (fade > 0) { ctx.fillStyle = `rgba(251,249,245,${ease(fade)})`; ctx.fillRect(0, 0, W, H); }
     if (veil) veil.style.opacity = (1 - ease(fade)).toFixed(3);   // the shading is for the photo only, not the paper it fades into
 

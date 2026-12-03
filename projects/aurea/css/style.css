@@ -161,4 +161,28 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .cap, .serum-copy, .reveal, .layer-notes li { transition: none; }
   .scroll-cue span, .loader .orb { animation: none; }
 }
+/* phones: shorter pinned sections, compact layer notes so the 3D stack fits, smaller card glow */
+@media (max-width: 860px) {
+  .film { height: 340vh; }
+  .cap h1 { font-size: clamp(58px, 17vw, 84px); }
+  .cap h2 { font-size: clamp(34px, 9.6vw, 46px); }
+  .cap p { font-size: 16px; }
+  .layers { height: 260vh; }
+  .layers-stage { padding-top: 84px; align-content: start; }
+  .layers .headline { font-size: clamp(36px, 10vw, 44px); }
+  .layer-notes { margin-top: 14px; gap: 8px; }
+  .layer-notes b { font-size: 17px; }
+  .layer-notes li:not(.on) span { display: none; }   /* only the active layer shows its description */
+  .stack { height: auto; min-height: 0; align-self: stretch; }
+  .slab { width: 50vw; height: 50vw; margin: -25vw 0 0 -25vw; }
+  .treat { height: 240vh; }
+  .treat-stage { gap: 28px; }
+  .treat .headline { font-size: clamp(36px, 10vw, 44px); }
+  .tcard { flex-basis: 80vw; height: min(400px, 50vh); padding: 26px; border-radius: 24px; }
+  .tcard::before { width: 170px; height: 170px; right: -50px; top: -50px; }
+  .tn { top: 22px; left: 26px; }
+  .tcard h3 { font-size: 27px; }
+  .tcard p { font-size: 15px; }
+  .serum { height: 300vh; }
+}
 @media (max-width: 860px) { .veil { background: linear-gradient(180deg, rgba(0,0,0,.12), transparent 25%, transparent 35%, rgba(40,26,14,.55) 100%); } .cap:not(.c3) { top: auto; bottom: 9vh; transform: translateY(30px); } .cap:not(.c3).on { transform: none; } }

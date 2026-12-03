@@ -97,9 +97,11 @@
     // ---------- layout ----------
     let W = 0, H = 0, fitZ = 10;
     function resize() {
-      W = canvas.clientWidth; H = canvas.clientHeight;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (w === W && Math.abs(h - H) < 140 && W) return;   // ignore the phone address bar sliding in and out
+      W = w; H = h;
       renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
-      fitZ = camera.aspect < 0.8 ? 14 : 10;   // phones: step back so the exploded view fits
+      fitZ = camera.aspect < 0.8 ? 12.5 : 10;   // phones: step back so the exploded view fits
     }
     addEventListener("resize", resize); resize();
 

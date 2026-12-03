@@ -181,13 +181,17 @@
       setTimeout(() => (forced = -1), 900);
     }));
 
-    let W = 0, H = 0;
+    let W = 0, H = 0, tall = false;
     function resize() {
-      W = canvas.clientWidth; H = canvas.clientHeight;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (w === W && Math.abs(h - H) < 140 && W) return;   // ignore the phone address bar sliding in and out
+      W = w; H = h;
       renderer.setSize(W, H, false);
       camera.aspect = W / H;
-      // fit the whole worm (plus the rig) on narrow screens
-      const fit = Math.max(1, 6.4 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 10 * camera.aspect));
+      // fit the whole worm (plus the rig) on narrow screens; on phones the worm lies diagonally, so it can be bigger
+      tall = innerWidth <= 820 && camera.aspect < 1.3;   // phones/tablets in portrait only
+      const need = tall ? 4.6 : 6.4;
+      const fit = Math.max(1, need / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 10 * camera.aspect));
       camera.position.z = 10 * fit;
       camera.updateProjectionMatrix();
     }
@@ -218,7 +222,7 @@
       uTime.value = reduced ? 0 : t;
       worm.rotation.y = -0.5 + shown * Math.PI * 2 + (reduced ? 0 : Math.sin(t * 0.4) * 0.08);
       worm.rotation.x = 0.18 + Math.sin(shown * Math.PI * 2) * 0.22;
-      worm.rotation.z = -0.08 + (reduced ? 0 : Math.sin(t * 0.7) * 0.03);
+      worm.rotation.z = (tall ? -0.55 : -0.08) + (reduced ? 0 : Math.sin(t * 0.7) * 0.03);
       worm.position.y = reduced ? 0 : Math.sin(t * 0.9) * 0.06;
       if (window.__mossPose) { const [x, y, z] = window.__mossPose; worm.rotation.set(x, y, z); worm.position.y = 0; }
       shadow.scale.x = 0.75 + 0.25 * Math.abs(Math.cos(worm.rotation.y));

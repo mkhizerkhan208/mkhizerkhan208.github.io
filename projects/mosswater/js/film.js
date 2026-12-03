@@ -31,10 +31,23 @@
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
 
+  // phones: the stills are landscape, so a portrait screen needs its own framing
+  // (keep the boat in view, and far less zoom, because "cover" on a tall screen already crops a lot)
+  const PORTRAIT = [
+    { from: { x: 0.45, y: 0.58 }, to: { x: 0.46, y: 0.64 }, zs: 0.35 },
+    { from: { x: 0.50, y: 0.50 }, to: { x: 0.46, y: 0.60 }, zs: 0.35 },
+    { from: { x: 0.46, y: 0.52 }, to: { x: 0.48, y: 0.64 }, zs: 0.25 },
+  ];
+  let portrait = false;
+
   let W = 0, H = 0, dpr = 1;
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    // mobile browsers fire resize when the address bar slides; resetting the canvas then makes it flash
+    if (w === W && Math.abs(h - H) < 140 && W) return;
+    W = w; H = h;
+    portrait = W / H < 0.85;
+    dpr = Math.min(devicePixelRatio || 1, portrait ? 1.5 : 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -54,7 +67,9 @@
   function progress() {
     const pct = Math.round((loaded / all.length) * 100);
     if (loader) { loader.style.setProperty("--p", pct + "%"); loader.querySelector("b").textContent = pct + "%"; }
-    if (loaded >= all.length) finish();
+    // start once the first frames and both stills are in; the rest of the clip keeps loading behind
+    const firstOk = SCENES[0].imgs.slice(0, 10).every(i => i.complete) && SCENES[1].imgs[0].complete && SCENES[2].imgs[0].complete;
+    if (loaded >= all.length || (firstOk && pct >= 45)) finish();
   }
   function finish() {
     if (ready) return;
@@ -62,7 +77,7 @@
     if (loader) loader.classList.add("done");
     document.documentElement.classList.remove("loading");
   }
-  setTimeout(finish, 9000);   // never hold the page hostage on a slow connection
+  setTimeout(finish, 6000);   // never hold the page hostage on a slow connection
 
   const ok = img => img && img.complete && img.naturalWidth > 0;
 
@@ -170,6 +185,11 @@
       const t = clamp((p - s.a) / (s.b - s.a));
       const e = ease(t);
       const cam = { x: lerp(s.from.x, s.to.x, e), y: lerp(s.from.y, s.to.y, e), z: lerp(s.from.z, s.to.z, e) };
+      if (portrait) {
+        const pf = PORTRAIT[i];
+        cam.x = lerp(pf.from.x, pf.to.x, e); cam.y = lerp(pf.from.y, pf.to.y, e);
+        cam.z = 1 + (cam.z - 1) * pf.zs;
+      }
       // diving: the boat scene tilts down into the water as the underwater scene arrives
       if (i === 1 && p > FADES[1][0]) { const d = ease(clamp((p - FADES[1][0]) / (FADES[1][1] - FADES[1][0]))); cam.y += d * 0.25; cam.z += d * 0.5; }
       if (s.seq) drawSequence(s.imgs, t, cam, wts[i]);

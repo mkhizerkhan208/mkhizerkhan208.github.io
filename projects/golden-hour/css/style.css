@@ -353,6 +353,16 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
   .rtrack blockquote { width: 280px; }
   .gcol:nth-child(2) { margin-top: 50px; }
 }
+/* phones: nothing may push the page wider than the screen (the tilted ticker, 3D gallery and menu tabs did,
+   so the whole page slid sideways). clip, unlike hidden, keeps the sticky sections working. */
+html, body { overflow-x: clip; }
+@media (max-width: 900px) {
+  .ticker { transform: rotate(-1.6deg); }
+  .gallery { overflow: clip; }
+  /* menu tabs: show that the row scrolls, and leave room so the last tab can be reached */
+  .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 28px; }
+  .tabs button { padding: .7em 1.05em; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

@@ -230,8 +230,11 @@
 
   /* ---------- Layout ---------- */
   const cardBase = new THREE.Vector3();
+  let lastW = 0, lastH = 0;
   function layout() {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    if (w === lastW && Math.abs(h - lastH) < 140 && lastW) return;   // phone address bar sliding: no re-layout jump
+    lastW = w; lastH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

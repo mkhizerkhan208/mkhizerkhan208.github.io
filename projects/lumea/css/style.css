@@ -392,3 +392,6 @@ em { font-style: italic; font-family: var(--serif); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* phones: nothing may make the page wider than the screen (it slid sideways). clip keeps sticky sections working */
+html, body { overflow-x: clip; }

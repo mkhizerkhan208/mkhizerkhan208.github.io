@@ -571,3 +571,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 @media (max-width: 900px) {
   .hero__fade { background: linear-gradient(0deg, var(--espresso) 8%, rgba(15, 9, 6, .88) 42%, rgba(15, 9, 6, 0) 68%); }
 }
+
+/* phones: nothing may make the page wider than the screen (the menu page slid sideways). clip keeps sticky sections working */
+html, body { overflow-x: clip; }

@@ -128,6 +128,12 @@
     .hero .copy { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; }
     .masthead span { display: none; }
     .clock { margin-top: 1rem; }
+    /* text scrolls up under the brand and over the watch: give the brand a dark band and the cards a near-solid back */
+    .masthead { background: linear-gradient(180deg, var(--ground) 55%, rgba(15, 19, 17, 0)); padding-bottom: 28px; }
+    .copy { background: rgba(15, 19, 17, 0.92); }
+    .hero .copy { transition: opacity 0.2s linear; }
+    h1 { font-size: clamp(3rem, 14vw, 4.2rem); }
+    h2 { font-size: clamp(1.7rem, 7.4vw, 2.1rem); }
   }
   @media (prefers-reduced-motion: reduce) { #stage { transition: none; } }
 </style>
@@ -416,7 +422,18 @@ if (matchMedia('(pointer: fine)').matches) {
     pointer.ty = (e.clientY / innerHeight) * 2 - 1;
   }, { passive: true });
 }
+// phones: the opening words fade as they scroll up over the watch, instead of sitting on top of it
+const heroCopy = document.querySelector('.hero .copy');
+addEventListener('scroll', () => {
+  if (innerWidth > 760 || !heroCopy) return;
+  heroCopy.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.3)).toFixed(3);
+}, { passive: true });
+
+let sizedW = 0, sizedH = 0;
 function resize() {
+  // phone address bar sliding in and out: keep the canvas as it is (resetting it makes the watch jump)
+  if (innerWidth === sizedW && Math.abs(innerHeight - sizedH) < 140 && sizedW) return;
+  sizedW = innerWidth; sizedH = innerHeight;
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();

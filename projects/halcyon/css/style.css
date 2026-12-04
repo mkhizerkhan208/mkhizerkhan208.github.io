@@ -502,3 +502,7 @@ body:not([data-route="home"]) .header:not(.is-light) { background: rgba(247, 245
 .seg label, .days label, .slots label, .tg { position: relative; }
 .val, .val > * { min-width: 0; }
 .val__range span { white-space: nowrap; }
+
+/* phones: long button labels wrap instead of being cut off; page never wider than the screen */
+html, body { overflow-x: clip; }
+@media (max-width: 600px) { .btn--block { white-space: normal; text-align: center; line-height: 1.35; height: auto; padding-block: 1em; } }
